@@ -35,7 +35,7 @@ public class N11Login {
     @When("Erdem fills the inputs with invalid credentials and clicks login")
     public void erdemFillTheInputsWithInvalidCredentials() {
         np.sendKeysFunction(np.inputEmail, ConfigReader.getProperty("n11.invalid.email"));
-        np.sendKeysFunction(np.inputPassword, ConfigReader.getProperty("n11.invalid.email"));
+        np.sendKeysFunction(np.inputPassword, ConfigReader.getProperty("n11.invalid.password"));
         np.clickFunction(np.loginBtn);
 
     }

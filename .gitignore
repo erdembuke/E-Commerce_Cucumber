@@ -8,7 +8,7 @@ target/
 *.iml
 
 ### Secrets ###
-  src/test/resources/config/secrets.properties
+src/test/resources/config/secrets.properties
 
 ### Eclipse ###
 .apt_generated
