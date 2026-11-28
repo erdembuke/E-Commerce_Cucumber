@@ -24,11 +24,22 @@ public final class DriverManager {
         return DRIVER.get();
     }
 
+    /**
+     * Returns true if a browser is open for the current thread.
+     * Unlike getDriver(), this never creates a new browser
+     */
+    public static boolean hasDriver() {
+        return DRIVER.get() != null;
+    }
+
     public static void quitDriver() {
         WebDriver driver = DRIVER.get();
         if (driver != null) {
-            driver.quit();
-            DRIVER.remove();
+            try {
+                driver.quit();
+            } finally {
+                DRIVER.remove(); // always clean up, even if quit() throws error
+            }
         }
     }
 
