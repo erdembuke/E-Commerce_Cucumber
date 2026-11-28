@@ -4,12 +4,12 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import pages.Parent;
-import utilities.GWD;
+import core.driver.DriverManager;
 
 public class HomePage extends Parent {
 
     public HomePage() {
-        PageFactory.initElements(GWD.getDriver(), this);
+        PageFactory.initElements(DriverManager.getDriver(), this);
     }
 
     @FindBy(xpath = "//button[text()=\"Reddet\"]")

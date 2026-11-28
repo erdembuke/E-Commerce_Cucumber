@@ -10,7 +10,7 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.junit.jupiter.api.Assertions;
-import utilities.GWD;
+import core.driver.DriverManager;
 import java.io.File;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
@@ -20,8 +20,8 @@ import java.util.Date;
 import java.util.List;
 
 public class Parent {
-    WebDriverWait wait = new WebDriverWait(GWD.getDriver(), Duration.ofSeconds(20));
-    Actions actions = new Actions(GWD.getDriver());
+    WebDriverWait wait = new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(20));
+    Actions actions = new Actions(DriverManager.getDriver());
 
     // Taking screenshot
     public static String getScreenshot(String name) throws IOException {
@@ -29,7 +29,7 @@ public class Parent {
         String date = new SimpleDateFormat("yyyyMMddhhmmss").format(new Date());
 
         // creating screenshot with selenium using TakeScreenshot
-        TakesScreenshot ts = (TakesScreenshot) GWD.getDriver();
+        TakesScreenshot ts = (TakesScreenshot) DriverManager.getDriver();
         File source = ts.getScreenshotAs(OutputType.FILE);
 
         // path for the screenshot
@@ -42,14 +42,14 @@ public class Parent {
 
     // Switching Window
     public void switchToWindow(String targetTitle) {
-        String origin = GWD.getDriver().getWindowHandle();
+        String origin = DriverManager.getDriver().getWindowHandle();
 
-        for (String handle : GWD.getDriver().getWindowHandles()) {
-            GWD.getDriver().switchTo().window(handle);
-            if (GWD.getDriver().getTitle().equals(targetTitle))
+        for (String handle : DriverManager.getDriver().getWindowHandles()) {
+            DriverManager.getDriver().switchTo().window(handle);
+            if (DriverManager.getDriver().getTitle().equals(targetTitle))
                 return;
         }
-        GWD.getDriver().switchTo().window(origin);
+        DriverManager.getDriver().switchTo().window(origin);
     }
 
     public void hoverToTheElement(WebElement element) {
@@ -93,7 +93,7 @@ public class Parent {
     }
 
     public void scrollToElement(WebElement element) {
-        JavascriptExecutor js = (JavascriptExecutor) GWD.getDriver();
+        JavascriptExecutor js = (JavascriptExecutor) DriverManager.getDriver();
         js.executeScript("arguments[0].scrollIntoView();", element);
     }
 
