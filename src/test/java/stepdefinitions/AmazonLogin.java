@@ -4,7 +4,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.testng.Assert;
+import org.junit.jupiter.api.Assertions;
 import pages.amazon.HomePage;
 import pages.amazon.LoginPage;
 import utilities.ConfigReader;
@@ -16,9 +16,7 @@ public class AmazonLogin {
 
     @Given("Erdem navigates to the amazon website")
     public void erdemNavigatesToTheAmazonWebsite() {
-        String title = GWD.getDriver().getTitle();
-        Assert.assertTrue(title.toLowerCase().contains("amazon"));
-
+        ap.waitUntilTitleContains("Amazon");
         ap.verifyElementDisplayed(hp.mainLogoTopLeft);
     }
 
@@ -27,7 +25,7 @@ public class AmazonLogin {
         ap.clickFunction(hp.loginContainer);
         ap.waitUntilVisible(ap.inputEmail);
         String title = GWD.getDriver().getTitle();
-        Assert.assertTrue(title.toLowerCase().contains("giriş yap"));
+        Assertions.assertTrue(title.toLowerCase().contains("giriş yap"));
     }
 
     @And("Erdem trying to login without entering email")
@@ -37,14 +35,14 @@ public class AmazonLogin {
 
     @Then("Erdem should recieve the email missing error message")
     public void erdemShouldRecieveTheEmailMissingErrorMessage() {
-        ap.verifyContainsTextFunction(ap.authErrorMessage, "E-posta adresinizi veya cep telefonu numaranızı girin");
+        ap.verifyContainsTextFunction(ap.authErrorMessage, "Cep telefonu numaranızı veya e-postanızı girin");
 
         GWD.quitDriver();
     }
 
     @And("Erdem trying to login with valid username and password")
     public void erdemTryingToLoginWithValidUsernameAndPassword() {
-        ap.loginFunction(ConfigReader.getProperty("validEmailAmazon"), ConfigReader.getProperty("validPasswordAmazon"));
+        ap.loginFunction(ConfigReader.getProperty("amazon.valid.email"), ConfigReader.getProperty("amazon.valid.password"));
 
     }
 
@@ -56,7 +54,7 @@ public class AmazonLogin {
 
     @And("Erdem trying to login without entering password")
     public void erdemTryingToLoginWithoutEnteringPassword() {
-        ap.loginFunction(ConfigReader.getProperty("validEmailAmazon"),"");
+        ap.loginFunction(ConfigReader.getProperty("amazon.valid.email"),"");
     }
 
     @Then("Erdem should recieve please input password error message")
@@ -66,7 +64,7 @@ public class AmazonLogin {
 
     @And("Erdem trying to login with valid email but invalid password")
     public void erdemTryingToLoginWithValidEmailButInvalidPassword() {
-        ap.loginFunction(ConfigReader.getProperty("validEmailAmazon"), ConfigReader.getProperty("invalidPasswordAmazon"));
+        ap.loginFunction(ConfigReader.getProperty("amazon.valid.email"), ConfigReader.getProperty("amazon.invalid.password"));
 
     }
 

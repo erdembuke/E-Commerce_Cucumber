@@ -5,6 +5,7 @@ Feature: Login Feature
     Given Erdem navigates to the amazon website
     When Erdem clicks to the sign in button and navigates to the amazon login page
 
+  @otp
   Scenario: User should be able to login with valid credentials
     And Erdem trying to login with valid username and password
     Then Erdem should login to the amazon site successfuly

@@ -9,9 +9,8 @@ import org.openqa.selenium.interactions.Action;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import org.testng.Assert;
+import org.junit.jupiter.api.Assertions;
 import utilities.GWD;
-
 import java.io.File;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
@@ -121,12 +120,16 @@ public class Parent {
 
     public void verifyContainsTextFunction(WebElement element, String value) {
         wait.until(ExpectedConditions.textToBePresentInElement(element, value));
-        Assert.assertTrue(element.getText().contains(value), "no such text as " + value);
+        Assertions.assertTrue(element.getText().contains(value), "no such text as " + value);
     }
 
     public void verifyElementDisplayed(WebElement element) {
         wait.until(ExpectedConditions.visibilityOf(element));
-        Assert.assertTrue(element.isDisplayed());
+        Assertions.assertTrue(element.isDisplayed());
+    }
+
+    public void waitUntilTitleContains(String text){
+        wait.until(ExpectedConditions.titleContains(text));
     }
 
 

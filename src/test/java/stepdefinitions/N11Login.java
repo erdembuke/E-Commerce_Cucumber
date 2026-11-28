@@ -4,7 +4,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.testng.Assert;
+import org.junit.jupiter.api.Assertions;
 import pages.n11.N11Page;
 import utilities.ConfigReader;
 import utilities.GWD;
@@ -14,11 +14,11 @@ public class N11Login {
 
     @Given("Erdem navigates to the website")
     public void erdemNavigatesToTheWebsite() {
-        GWD.getDriver().get(ConfigReader.getProperty("urlN11"));
+        GWD.getDriver().get(ConfigReader.getProperty("n11.url"));
 
         // Assertion
         String mainPageTitle = GWD.getDriver().getTitle().toLowerCase();
-        Assert.assertTrue(mainPageTitle.contains("n11"));
+        Assertions.assertTrue(mainPageTitle.contains("n11"));
 
     }
 
@@ -28,14 +28,14 @@ public class N11Login {
 
         // Assertion
         String loginPageTitle = GWD.getDriver().getTitle().toLowerCase();
-        Assert.assertTrue(loginPageTitle.contains("giriş yap"));
+        Assertions.assertTrue(loginPageTitle.contains("giriş yap"));
 
     }
 
     @When("Erdem fills the inputs with invalid credentials and clicks login")
     public void erdemFillTheInputsWithInvalidCredentials() {
-        np.sendKeysFunction(np.inputEmail, ConfigReader.getProperty("invalidEmailN11"));
-        np.sendKeysFunction(np.inputPassword, ConfigReader.getProperty("invalidPasswordN11"));
+        np.sendKeysFunction(np.inputEmail, ConfigReader.getProperty("n11.invalid.email"));
+        np.sendKeysFunction(np.inputPassword, ConfigReader.getProperty("n11.invalid.password"));
         np.clickFunction(np.loginBtn);
 
     }
@@ -47,8 +47,8 @@ public class N11Login {
 
     @When("Erdem fills the inputs with valid credentials and clicks login")
     public void erdemFillsTheInputsWithValidCredentialsAndClicksLogin() {
-        np.sendKeysFunction(np.inputEmail, ConfigReader.getProperty("validEmailN11"));
-        np.sendKeysFunction(np.inputPassword, ConfigReader.getProperty("validPasswordN11"));
+        np.sendKeysFunction(np.inputEmail, ConfigReader.getProperty("n11.valid.email"));
+        np.sendKeysFunction(np.inputPassword, ConfigReader.getProperty("n11.valid.password"));
         np.clickFunction(np.loginBtn);
     }
 

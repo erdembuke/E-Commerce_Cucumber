@@ -13,7 +13,7 @@ public class LoginPage extends Parent {
         PageFactory.initElements(GWD.getDriver(), this);
     }
 
-    @FindBy(id = "ap_email")
+    @FindBy(id = "ap_email_login")
     public WebElement inputEmail;
 
     @FindBy(id = "ap_password")
@@ -31,7 +31,7 @@ public class LoginPage extends Parent {
     @FindBy(id = "auth-password-missing-alert")
     public WebElement passwordMissingAlert;
 
-    @FindBy(css = "#auth-email-missing-alert .a-alert-content")
+    @FindBy(css = "#empty-claim-alert .a-alert-content")
     public WebElement authErrorMessage;
 
     @FindBy(className = "a-alert-content")
