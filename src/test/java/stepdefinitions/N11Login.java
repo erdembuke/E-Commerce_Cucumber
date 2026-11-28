@@ -7,17 +7,17 @@ import io.cucumber.java.en.When;
 import org.junit.jupiter.api.Assertions;
 import pages.n11.N11Page;
 import utilities.ConfigReader;
-import utilities.GWD;
+import core.driver.DriverManager;
 
 public class N11Login {
     N11Page np = new N11Page();
 
     @Given("Erdem navigates to the website")
     public void erdemNavigatesToTheWebsite() {
-        GWD.getDriver().get(ConfigReader.getProperty("n11.url"));
+        DriverManager.getDriver().get(ConfigReader.getProperty("n11.url"));
 
         // Assertion
-        String mainPageTitle = GWD.getDriver().getTitle().toLowerCase();
+        String mainPageTitle = DriverManager.getDriver().getTitle().toLowerCase();
         Assertions.assertTrue(mainPageTitle.contains("n11"));
 
     }
@@ -27,7 +27,7 @@ public class N11Login {
         np.clickFunction(np.navLoginBtn);
 
         // Assertion
-        String loginPageTitle = GWD.getDriver().getTitle().toLowerCase();
+        String loginPageTitle = DriverManager.getDriver().getTitle().toLowerCase();
         Assertions.assertTrue(loginPageTitle.contains("giriş yap"));
 
     }

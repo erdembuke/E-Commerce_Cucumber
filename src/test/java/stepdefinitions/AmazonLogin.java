@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Assertions;
 import pages.amazon.HomePage;
 import pages.amazon.LoginPage;
 import utilities.ConfigReader;
-import utilities.GWD;
+import core.driver.DriverManager;
 
 public class AmazonLogin {
     HomePage hp = new HomePage();
@@ -24,7 +24,7 @@ public class AmazonLogin {
     public void erdemClicksToTheSignInButtonAndNavigatesToTheAmazonLoginPage() {
         ap.clickFunction(hp.loginContainer);
         ap.waitUntilVisible(ap.inputEmail);
-        String title = GWD.getDriver().getTitle();
+        String title = DriverManager.getDriver().getTitle();
         Assertions.assertTrue(title.toLowerCase().contains("giriş yap"));
     }
 
@@ -37,7 +37,7 @@ public class AmazonLogin {
     public void erdemShouldRecieveTheEmailMissingErrorMessage() {
         ap.verifyContainsTextFunction(ap.authErrorMessage, "Cep telefonu numaranızı veya e-postanızı girin");
 
-        GWD.quitDriver();
+        DriverManager.quitDriver();
     }
 
     @And("Erdem trying to login with valid username and password")
@@ -49,7 +49,7 @@ public class AmazonLogin {
     @Then("Erdem should login to the amazon site successfuly")
     public void erdemShouldLoginToTheAmazonSiteSuccessfuly() {
         ap.verifyElementDisplayed(hp.mainLogoTopLeft);
-        GWD.quitDriver();
+        DriverManager.quitDriver();
     }
 
     @And("Erdem trying to login without entering password")

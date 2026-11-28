@@ -4,13 +4,12 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import pages.Parent;
-import utilities.ConfigReader;
-import utilities.GWD;
+import core.driver.DriverManager;
 
 public class LoginPage extends Parent {
 
     public LoginPage() {
-        PageFactory.initElements(GWD.getDriver(), this);
+        PageFactory.initElements(DriverManager.getDriver(), this);
     }
 
     @FindBy(id = "ap_email_login")

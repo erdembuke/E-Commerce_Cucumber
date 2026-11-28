@@ -6,22 +6,22 @@ import io.cucumber.java.Scenario;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import utilities.ConfigReader;
-import utilities.GWD;
+import core.driver.DriverManager;
 
 public class Hooks {
 
     @Before
     public void setUp() {
-        GWD.getDriver().get(ConfigReader.getProperty("amazon.url"));
+        DriverManager.getDriver().get(ConfigReader.getProperty("amazon.url"));
     }
 
     @After
     public void tearDown(Scenario scenario) {
-        final byte[] screenshot = ((TakesScreenshot) GWD.getDriver()).getScreenshotAs(OutputType.BYTES);
+        final byte[] screenshot = ((TakesScreenshot) DriverManager.getDriver()).getScreenshotAs(OutputType.BYTES);
         if (scenario.isFailed()) {
             scenario.attach(screenshot, "image/png", "screenshots");
         }
-        GWD.quitDriver();
+        DriverManager.quitDriver();
     }
 
 
