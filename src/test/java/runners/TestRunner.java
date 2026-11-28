@@ -1,21 +1,11 @@
 package runners;
 
-import io.cucumber.junit.Cucumber;
-import io.cucumber.junit.CucumberOptions;
-import org.junit.runner.RunWith;
+import org.junit.platform.suite.api.IncludeEngines;
+import org.junit.platform.suite.api.SelectClasspathResource;
+import org.junit.platform.suite.api.Suite;
 
-@RunWith(Cucumber.class)
-@CucumberOptions(
-        plugin = {
-                "pretty",
-                "json:target/cucumber.json",
-                "utilities.formatter.PrettyReports:target/cucumber-pretty-reports"
-        },
-        features = "src/test/resources",
-        glue = "stepdefinitions",
-        tags = "@amazon",
-        dryRun = false
-)
+@Suite                                  // Bu sınıf bir test paketi (suite)
+@IncludeEngines("cucumber")             // Bu paketi Cucumber engine'i çalıştırsın
+@SelectClasspathResource("features")    // resources/features altındaki .feature'ları al
 public class TestRunner {
-        // for running cucumber tests and generating reports
 }

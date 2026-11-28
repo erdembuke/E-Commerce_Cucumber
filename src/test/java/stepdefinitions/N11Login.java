@@ -4,7 +4,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.testng.Assert;
+import org.junit.jupiter.api.Assertions;
 import pages.n11.N11Page;
 import utilities.ConfigReader;
 import utilities.GWD;
@@ -18,7 +18,7 @@ public class N11Login {
 
         // Assertion
         String mainPageTitle = GWD.getDriver().getTitle().toLowerCase();
-        Assert.assertTrue(mainPageTitle.contains("n11"));
+        Assertions.assertTrue(mainPageTitle.contains("n11"));
 
     }
 
@@ -28,7 +28,7 @@ public class N11Login {
 
         // Assertion
         String loginPageTitle = GWD.getDriver().getTitle().toLowerCase();
-        Assert.assertTrue(loginPageTitle.contains("giriş yap"));
+        Assertions.assertTrue(loginPageTitle.contains("giriş yap"));
 
     }
 

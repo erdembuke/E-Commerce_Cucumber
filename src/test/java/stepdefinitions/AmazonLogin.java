@@ -4,7 +4,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.testng.Assert;
+import org.junit.jupiter.api.Assertions;
 import pages.amazon.HomePage;
 import pages.amazon.LoginPage;
 import utilities.ConfigReader;
@@ -16,9 +16,7 @@ public class AmazonLogin {
 
     @Given("Erdem navigates to the amazon website")
     public void erdemNavigatesToTheAmazonWebsite() {
-        String title = GWD.getDriver().getTitle();
-        Assert.assertTrue(title.toLowerCase().contains("amazon"));
-
+        ap.waitUntilTitleContains("Amazon");
         ap.verifyElementDisplayed(hp.mainLogoTopLeft);
     }
 
@@ -27,7 +25,7 @@ public class AmazonLogin {
         ap.clickFunction(hp.loginContainer);
         ap.waitUntilVisible(ap.inputEmail);
         String title = GWD.getDriver().getTitle();
-        Assert.assertTrue(title.toLowerCase().contains("giriş yap"));
+        Assertions.assertTrue(title.toLowerCase().contains("giriş yap"));
     }
 
     @And("Erdem trying to login without entering email")
@@ -37,7 +35,7 @@ public class AmazonLogin {
 
     @Then("Erdem should recieve the email missing error message")
     public void erdemShouldRecieveTheEmailMissingErrorMessage() {
-        ap.verifyContainsTextFunction(ap.authErrorMessage, "E-posta adresinizi veya cep telefonu numaranızı girin");
+        ap.verifyContainsTextFunction(ap.authErrorMessage, "Cep telefonu numaranızı veya e-postanızı girin");
 
         GWD.quitDriver();
     }
