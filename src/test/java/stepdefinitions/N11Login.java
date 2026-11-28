@@ -14,7 +14,7 @@ public class N11Login {
 
     @Given("Erdem navigates to the website")
     public void erdemNavigatesToTheWebsite() {
-        GWD.getDriver().get(ConfigReader.getProperty("urlN11"));
+        GWD.getDriver().get(ConfigReader.getProperty("n11.url"));
 
         // Assertion
         String mainPageTitle = GWD.getDriver().getTitle().toLowerCase();
@@ -34,8 +34,8 @@ public class N11Login {
 
     @When("Erdem fills the inputs with invalid credentials and clicks login")
     public void erdemFillTheInputsWithInvalidCredentials() {
-        np.sendKeysFunction(np.inputEmail, ConfigReader.getProperty("invalidEmailN11"));
-        np.sendKeysFunction(np.inputPassword, ConfigReader.getProperty("invalidPasswordN11"));
+        np.sendKeysFunction(np.inputEmail, ConfigReader.getProperty("n11.invalid.email"));
+        np.sendKeysFunction(np.inputPassword, ConfigReader.getProperty("n11.invalid.email"));
         np.clickFunction(np.loginBtn);
 
     }
@@ -47,8 +47,8 @@ public class N11Login {
 
     @When("Erdem fills the inputs with valid credentials and clicks login")
     public void erdemFillsTheInputsWithValidCredentialsAndClicksLogin() {
-        np.sendKeysFunction(np.inputEmail, ConfigReader.getProperty("validEmailN11"));
-        np.sendKeysFunction(np.inputPassword, ConfigReader.getProperty("validPasswordN11"));
+        np.sendKeysFunction(np.inputEmail, ConfigReader.getProperty("n11.valid.email"));
+        np.sendKeysFunction(np.inputPassword, ConfigReader.getProperty("n11.valid.password"));
         np.clickFunction(np.loginBtn);
     }
 

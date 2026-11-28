@@ -42,7 +42,7 @@ public class AmazonLogin {
 
     @And("Erdem trying to login with valid username and password")
     public void erdemTryingToLoginWithValidUsernameAndPassword() {
-        ap.loginFunction(ConfigReader.getProperty("validEmailAmazon"), ConfigReader.getProperty("validPasswordAmazon"));
+        ap.loginFunction(ConfigReader.getProperty("amazon.valid.email"), ConfigReader.getProperty("amazon.valid.password"));
 
     }
 
@@ -54,7 +54,7 @@ public class AmazonLogin {
 
     @And("Erdem trying to login without entering password")
     public void erdemTryingToLoginWithoutEnteringPassword() {
-        ap.loginFunction(ConfigReader.getProperty("validEmailAmazon"),"");
+        ap.loginFunction(ConfigReader.getProperty("amazon.valid.email"),"");
     }
 
     @Then("Erdem should recieve please input password error message")
@@ -64,7 +64,7 @@ public class AmazonLogin {
 
     @And("Erdem trying to login with valid email but invalid password")
     public void erdemTryingToLoginWithValidEmailButInvalidPassword() {
-        ap.loginFunction(ConfigReader.getProperty("validEmailAmazon"), ConfigReader.getProperty("invalidPasswordAmazon"));
+        ap.loginFunction(ConfigReader.getProperty("amazon.valid.email"), ConfigReader.getProperty("amazon.invalid.password"));
 
     }
 

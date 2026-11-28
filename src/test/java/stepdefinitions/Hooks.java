@@ -12,7 +12,7 @@ public class Hooks {
 
     @Before
     public void setUp() {
-        GWD.getDriver().get(ConfigReader.getProperty("urlAmazon"));
+        GWD.getDriver().get(ConfigReader.getProperty("amazon.url"));
     }
 
     @After
