@@ -16,6 +16,7 @@ public class AmazonLogin {
 
     @Given("Erdem navigates to the amazon website")
     public void erdemNavigatesToTheAmazonWebsite() {
+        DriverManager.getDriver().get(ConfigReader.getProperty("amazon.url"));
         ap.waitUntilTitleContains("Amazon");
         ap.verifyElementDisplayed(hp.mainLogoTopLeft);
     }
@@ -36,8 +37,6 @@ public class AmazonLogin {
     @Then("Erdem should recieve the email missing error message")
     public void erdemShouldRecieveTheEmailMissingErrorMessage() {
         ap.verifyContainsTextFunction(ap.authErrorMessage, "Cep telefonu numaranızı veya e-postanızı girin");
-
-        DriverManager.quitDriver();
     }
 
     @And("Erdem trying to login with valid username and password")
@@ -49,7 +48,6 @@ public class AmazonLogin {
     @Then("Erdem should login to the amazon site successfuly")
     public void erdemShouldLoginToTheAmazonSiteSuccessfuly() {
         ap.verifyElementDisplayed(hp.mainLogoTopLeft);
-        DriverManager.quitDriver();
     }
 
     @And("Erdem trying to login without entering password")
