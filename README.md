@@ -123,9 +123,7 @@ allure serve target/allure-results
 
 - Failed scenarios include a screenshot named after the scenario
 - Logs are written to the console and to `target/logs/test.log`, with thread names for parallel runs
-
-![Allure timeline with two parallel threads](docs/images/allure-timeline.png)
-
+ 
 ## Design Decisions
 
 ```
@@ -147,6 +145,7 @@ Allure results and logs are uploaded as build artifacts. The `master` branch req
 
 ## Notes
 
+- **Amazon** occasionally shows a "continue shopping" bot check page to CI runners, which makes CI runs flaky. Re-run the job if it fails on the home page step.
 - **Amazon valid login** requires an email OTP and is tagged `@manual`.
 - **n11** is protected by Cloudflare, which blocks CI runners (datacenter IPs). It is tagged `@local-only` and runs locally.
 - Tests run against live production sites, so page changes or bot protection can cause failures unrelated to the framework.
