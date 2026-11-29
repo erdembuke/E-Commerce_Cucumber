@@ -22,7 +22,7 @@ public class HomePage extends BasePage {
         return isDisplayed(logo);
     }
 
-    public void goToSingIn() {
+    public void goToSignIn() {
         click(accountMenu);
     }
 }
