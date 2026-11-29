@@ -4,22 +4,30 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>org.example</groupId>
-    <artifactId>E-Commerce_Cucumber</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <groupId>io.github.erdembuke</groupId>
+    <artifactId>e-commerce-cucumber</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+
+    <name>E-Commerce Cucumber</name>
+    <description>UI test automation framework with Cucumber, Selenium and JUnit 5</description>
 
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <!-- Versiyonlar tek yerde: güncellemek gerekince sadece burayı değiştirirsin -->
+        <!-- Dependency versions, managed in one place -->
         <cucumber.version>7.20.1</cucumber.version>
         <junit.version>5.11.3</junit.version>
         <selenium.version>4.54.0</selenium.version>
         <allure.version>2.35.6</allure.version>
+        <log4j.version>2.26.1</log4j.version>
+        <slf4j.version>2.0.20</slf4j.version>
+
+        <!-- Plugin versions -->
+        <surefire.version>3.5.2</surefire.version>
     </properties>
 
-    <!-- BOM: birbiriyle uyumlu versiyon setini tek seferde getirir -->
+    <!-- BOMs: keep versions of related modules compatible with each other -->
     <dependencyManagement>
         <dependencies>
             <dependency>
@@ -43,17 +51,24 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
+            <dependency>
+                <groupId>org.apache.logging.log4j</groupId>
+                <artifactId>log4j-bom</artifactId>
+                <version>${log4j.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
     <dependencies>
-        <!-- Cucumber: Gherkin + step tanımları -->
+        <!-- Cucumber: Gherkin and step definitions -->
         <dependency>
             <groupId>io.cucumber</groupId>
             <artifactId>cucumber-java</artifactId>
             <scope>test</scope>
         </dependency>
-        <!-- Cucumber'ı JUnit 5 Platform'a bağlayan engine -->
+        <!-- Runs Cucumber on the JUnit 5 Platform -->
         <dependency>
             <groupId>io.cucumber</groupId>
             <artifactId>cucumber-junit-platform-engine</artifactId>
@@ -66,14 +81,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Allure report integration for Cucumber -->
-        <dependency>
-            <groupId>io.qameta.allure</groupId>
-            <artifactId>allure-cucumber7-jvm</artifactId>
-            <scope>test</scope>
-        </dependency>
-
-        <!-- JUnit 5: @Suite runner ve Assertions -->
+        <!-- JUnit 5: @Suite runner and assertions -->
         <dependency>
             <groupId>org.junit.platform</groupId>
             <artifactId>junit-platform-suite</artifactId>
@@ -85,22 +93,42 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Selenium: driver yönetimi artık içinde (Selenium Manager) -->
+        <!-- Selenium: browser drivers are resolved by the built-in Selenium Manager -->
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
             <version>${selenium.version}</version>
             <scope>test</scope>
         </dependency>
+
+        <!-- Allure report integration for Cucumber -->
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-cucumber7-jvm</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Logging: code depends only on the SLF4J API, Log4j2 does the actual work -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>${slf4j.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-slf4j2-impl</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
         <plugins>
-            <!-- mvn test komutunun testleri bulup çalıştırmasını sağlar -->
+            <!-- Runs the JUnit Platform tests on mvn test -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.5.2</version>
+                <version>${surefire.version}</version>
             </plugin>
         </plugins>
     </build>
