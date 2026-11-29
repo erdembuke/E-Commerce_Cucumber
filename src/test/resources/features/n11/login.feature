@@ -1,4 +1,5 @@
-@n11 @login @regression
+# Blocked by Cloudflare bot protection on CI runners (datacenter IPs)
+@n11 @login @regression @local-only
 Feature: n11 Login
 
   @smoke

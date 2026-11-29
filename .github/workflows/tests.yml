@@ -29,7 +29,7 @@ jobs:
             AMAZON_VALID_PASSWORD: ${{ secrets.AMAZON_VALID_PASSWORD }}
             N11_VALID_EMAIL: ${{ secrets.N11_VALID_EMAIL }}
             N11_VALID_PASSWORD: ${{ secrets.N11_VALID_PASSWORD }}
-          run: ./mvnw -B clean test -Dheadless=true
+          run: ./mvnw -B clean test -Dheadless=true -Dcucumber.filter.tags="not @manual and not @local-only"
 
         - name: Upload Allure results
           if: always()
