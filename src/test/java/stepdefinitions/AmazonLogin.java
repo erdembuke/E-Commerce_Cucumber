@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Assertions;
 import pages.amazon.HomePage;
 import pages.amazon.LoginPage;
 import utilities.ConfigReader;
-import core.driver.DriverManager;
+
 
 public class AmazonLogin {
     private final HomePage homePage;
@@ -22,58 +22,67 @@ public class AmazonLogin {
 
     @Given("Erdem navigates to the amazon website")
     public void erdemNavigatesToTheAmazonWebsite() {
-        DriverManager.getDriver().get(ConfigReader.getProperty("amazon.url"));
-        loginPage.waitUntilTitleContains("Amazon");
-        loginPage.verifyElementDisplayed(homePage.mainLogoTopLeft);
+        homePage.open();
+        Assertions.assertTrue(homePage.isLogoDisplayed(), "Amazon logo is not displayed");
     }
 
     @When("Erdem clicks to the sign in button and navigates to the amazon login page")
     public void erdemClicksToTheSignInButtonAndNavigatesToTheAmazonLoginPage() {
-        loginPage.clickFunction(homePage.loginContainer);
-        loginPage.waitUntilVisible(loginPage.inputEmail);
-        String title = DriverManager.getDriver().getTitle();
-        Assertions.assertTrue(title.toLowerCase().contains("giriş yap"));
+         homePage.goToSingIn();
+         Assertions.assertTrue(loginPage.isLoaded(), "Login page is not loaded");
+         Assertions.assertTrue(loginPage.getTitle().toLowerCase().contains("giriş yap"),
+                 "Unexpected login page title: " + loginPage.getTitle());
     }
 
     @And("Erdem trying to login without entering email")
     public void erdemTryingToLoginWithoutEnteringEmail() {
-        loginPage.clickFunction(loginPage.continueBtn);
+        loginPage.continueWithoutEmail();
     }
 
     @Then("Erdem should recieve the email missing error message")
     public void erdemShouldRecieveTheEmailMissingErrorMessage() {
-        loginPage.verifyContainsTextFunction(loginPage.authErrorMessage, "Cep telefonu numaranızı veya e-postanızı girin");
+        String actual = loginPage.getEmailMissingMessage();
+        Assertions.assertTrue(actual.contains("Cep telefonu numaranızı veya e-postanızı girin"),
+                "Unexpected Message: " + actual);
+
     }
 
     @And("Erdem trying to login with valid username and password")
     public void erdemTryingToLoginWithValidUsernameAndPassword() {
-        loginPage.loginFunction(ConfigReader.getProperty("amazon.valid.email"), ConfigReader.getProperty("amazon.valid.password"));
-
+        loginPage.login(ConfigReader.getProperty("amazon.valid.email"),
+                ConfigReader.getProperty("amazon.valid.password"));
     }
 
     @Then("Erdem should login to the amazon site successfuly")
     public void erdemShouldLoginToTheAmazonSiteSuccessfuly() {
-        loginPage.verifyElementDisplayed(homePage.mainLogoTopLeft);
+        Assertions.assertTrue(homePage.isLogoDisplayed(), "Amazon logo is not displayed after login");
+
     }
 
     @And("Erdem trying to login without entering password")
     public void erdemTryingToLoginWithoutEnteringPassword() {
-        loginPage.loginFunction(ConfigReader.getProperty("amazon.valid.email"),"");
+        loginPage.login(ConfigReader.getProperty("amazon.valid.email"), "");
     }
 
     @Then("Erdem should recieve please input password error message")
     public void erdemShouldRecievePleaseInputPasswordErrorMessage() {
-        loginPage.verifyContainsTextFunction(loginPage.passwordMissingAlert, "Şifrenizi girin");
+        String actual = loginPage.getPasswordMissingMessage();
+        Assertions.assertTrue(actual.contains("Şifrenizi girin"),
+                "Unexpected Message: " + actual);
     }
 
     @And("Erdem trying to login with valid email but invalid password")
     public void erdemTryingToLoginWithValidEmailButInvalidPassword() {
-        loginPage.loginFunction(ConfigReader.getProperty("amazon.valid.email"), ConfigReader.getProperty("amazon.invalid.password"));
+        loginPage.login(ConfigReader.getProperty("amazon.valid.email"),
+                ConfigReader.getProperty("amazon.invalid.password"));
+
 
     }
 
     @Then("Erdem should recieve wrong password message")
     public void erdemShouldRecieveWrongPasswordMessage() {
-        loginPage.verifyContainsTextFunction(loginPage.authErrorMessage2, "Şifreniz yanlış");
+        String actual = loginPage.getAuthErrorMessage();
+        Assertions.assertTrue(actual.contains("Şifreniz yanlış"),
+                "Unexpected Message: " + actual);
     }
 }
