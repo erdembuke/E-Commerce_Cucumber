@@ -2,7 +2,6 @@
 
 UI test automation framework for e-commerce login flows, built with Cucumber, Selenium and JUnit 5.
 
-[![UI Tests](https://github.com/erdembuke/E-Commerce_Cucumber/actions/workflows/tests.yml/badge.svg?branch=master)](https://github.com/erdembuke/E-Commerce_Cucumber/actions/workflows/tests.yml)
 ![Java](https://img.shields.io/badge/Java-17-orange)
 ![Cucumber](https://img.shields.io/badge/Cucumber-7-brightgreen)
 ![Selenium](https://img.shields.io/badge/Selenium-4-blue)
