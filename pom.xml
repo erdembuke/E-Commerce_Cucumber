@@ -17,6 +17,8 @@
         <junit.version>5.11.3</junit.version>
         <selenium.version>4.54.0</selenium.version>
         <allure.version>2.35.6</allure.version>
+        <log4j.version>2.26.1</log4j.version>
+        <slf4j.version>2.0.20</slf4j.version>
     </properties>
 
     <!-- BOM: birbiriyle uyumlu versiyon setini tek seferde getirir -->
@@ -43,6 +45,14 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
+            <dependency>
+                <groupId>org.apache.logging.log4j</groupId>
+                <artifactId>log4j-bom</artifactId>
+                <version>${log4j.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 
@@ -92,6 +102,19 @@
             <version>${selenium.version}</version>
             <scope>test</scope>
         </dependency>
+        <!-- Logging: code depends only on the SLF4J API, Log4j2 does the actual work -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>${slf4j.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-slf4j2-impl</artifactId>
+            <scope>test</scope>
+        </dependency>
+
     </dependencies>
 
     <build>
