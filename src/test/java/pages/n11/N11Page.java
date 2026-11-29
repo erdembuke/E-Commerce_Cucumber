@@ -20,9 +20,6 @@ public class N11Page extends BasePage {
     @FindBy(css = ".tab .login-button")
     private WebElement loginButton;
 
-    @FindBy(className = "error-message")
-    private WebElement errorMessage;
-
     @FindBy(css = "a[title='Hesabım']")
     private WebElement accountIcon;
 
@@ -43,10 +40,6 @@ public class N11Page extends BasePage {
         click(loginButton);
         type(passwordInput, password);
         click(loginButton);
-    }
-
-    public String getErrorMessage() {
-        return getText(errorMessage);
     }
 
     public boolean isAccountIconDisplayed() {
